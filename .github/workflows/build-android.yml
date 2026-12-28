@@ -1,0 +1,24 @@
+name: Build Legend Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check uploaded Unity project archives
+        shell: bash
+        run: |
+          set -e
+          for archive in Legend-Final-Handoff-2026-12-28.zip Legend-Football-main.zip; do
+            if [ -f "$archive" ]; then
+              echo "Found archive: $archive"
+              unzip -l "$archive" | head -80
+            fi
+          done
+          echo "This workflow only checks the archives. A real APK build still requires a complete Unity project and Unity license."
