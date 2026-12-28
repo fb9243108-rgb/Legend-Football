@@ -1,0 +1,19 @@
+name: Build Legend Android
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download project files
+        uses: actions/checkout@v4
+
+      - name: Check Unity project
+        run: |
+          echo "Checking project structure..."
+          test -d Assets
+          test -d Packages
+          test -d ProjectSettings
+          echo "Unity project folders found."
